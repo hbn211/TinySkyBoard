@@ -258,6 +258,7 @@ typedef struct {
     const char *st_weather;
     const char *st_no_weather;
     const char *st_memory;
+    const char *st_screen_mem;      // LVGL's own pool (drawing, labels)
     const char *st_sens_gone;       // sensor without new readings, off the screen
 } i18n_t;
 

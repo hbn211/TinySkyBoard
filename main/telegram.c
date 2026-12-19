@@ -585,9 +585,17 @@ static void send_status(int64_t chat_id)
         append(out, sizeof(out), &n, "\n");
     }
     // free / lowest since boot / largest block (an HTTPS connection needs a big one)
-    append(out, sizeof(out), &n, "%s: %u KB (min %u, block %u)\nTinySkyBoard v%s", T->st_memory,
+    append(out, sizeof(out), &n, "%s: %u KB (min %u, block %u)\n", T->st_memory,
            (unsigned)(esp_get_free_heap_size() / 1024), (unsigned)(esp_get_minimum_free_heap_size() / 1024),
-           (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_8BIT) / 1024), esp_app_get_description()->version);
+           (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_8BIT) / 1024));
+    // same for the screen library's pool: when it runs out, LVGL halts (now a trap, see lv_assert_trap.h)
+    lv_mem_monitor_t lv;
+    lvgl_port_lock(0);
+    lv_mem_monitor(&lv);
+    lvgl_port_unlock();
+    append(out, sizeof(out), &n, "%s: %u KB (min %u, block %u)\nTinySkyBoard v%s", T->st_screen_mem,
+           (unsigned)(lv.free_size / 1024), (unsigned)((lv.total_size - lv.max_used) / 1024),
+           (unsigned)(lv.free_biggest_size / 1024), esp_app_get_description()->version);
     reply(chat_id, out);
 }
 // Cleans the text and checks it fits the screen (in any rotation) and the byte limit.

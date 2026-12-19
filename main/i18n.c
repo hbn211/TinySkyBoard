@@ -275,6 +275,7 @@ static const i18n_t LANGS[LANG_COUNT] = {
         .st_weather = "Clima",
         .st_no_weather = "ainda sem dados",
         .st_memory = "Memória livre",
+        .st_screen_mem = "Memória da tela",
         .st_sens_gone = "sem leitura nova, fora da tela",
     },
     [LANG_EN] = {
@@ -551,6 +552,7 @@ static const i18n_t LANGS[LANG_COUNT] = {
         .st_weather = "Weather",
         .st_no_weather = "no data yet",
         .st_memory = "Free memory",
+        .st_screen_mem = "Screen memory",
         .st_sens_gone = "no new reading, off the screen",
     },
     [LANG_ES] = {
@@ -827,6 +829,7 @@ static const i18n_t LANGS[LANG_COUNT] = {
         .st_weather = "Clima",
         .st_no_weather = "aún sin datos",
         .st_memory = "Memoria libre",
+        .st_screen_mem = "Memoria de pantalla",
         .st_sens_gone = "sin lectura nueva, fuera de la pantalla",
     },
 };
