@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.1 — 2026-12-19
+
+### Fixes
+
+- The panel could **freeze** (screen and button dead, no restart) after deleting a message and
+  clicking on to the setup card, when the screen library ran out of its own memory. It now restarts
+  by itself instead, and the power-on notice in Telegram says where it stopped.
+- The bot's `/status` also shows the screen memory (free, lowest, largest block).
+
 ## 1.9.0 — 2026-10-27
 
 - **The panel on Windows** (experimental): the temperature as the icon by the clock, and the panel
